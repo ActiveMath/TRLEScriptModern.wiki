@@ -72,7 +72,7 @@ bitu8	LevelBlock [LevelBlockLen];	//  all of the level's data is continuously st
 
 To get to a certain level's data block, follow that particular level's offset from inside the offset table you loaded (described above).
 The data blocks themselves are ordered the very same way you ordered your levels in script.txt.
-For more info on the types of all available TRLE chunks and how to parse them, see the OPCODES section.
+For more info on the types of all available TRLE chunks and how to parse them, see the [OPCODES](https://github.com/ActiveMath/TRLEScriptModern/wiki/Gameflow-script-specification#opcodes) section.
 
 ***
 ## Language File Definitions
