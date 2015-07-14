@@ -32,7 +32,7 @@ In order to get an absolute offset of a string whose relative offset you retriev
 ## Strings
 ***
 
-In the usual TRLE situation, there are typically 359 strings (that is, usually NumTotalStrings = NumGenericStrings + NumPSXStrings + NumPCStrings = 359) defined. This, however, is NOT a limit nor rule of any kind!
+In the usual TRLE situation, there are typically 359 strings (that is, usually NumTotalStrings = NumGenericStrings + NumPSXStrings + NumPCStrings = 359) defined. This, however, is *not* a limit nor rule of any kind!
 
 All the strings defined within lang.dat files (where 'lang' is your language of choice) are ASCII null-terminated strings. Every character (byte) contained in such a string is XOR-ed with byte 0xa5 (regardless of what byte was specified in script.txt under the 'Security' option).  
 The null-termination byte is _not_ being XOR-ed!  
