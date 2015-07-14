@@ -64,7 +64,7 @@ To get to a certain level's path within SCRIPT.DAT knowing only its number, just
 Inside the level block, each level stores its own data describing certain parameters, such as level-name, puzzle-item names, load camera position, audio-loop etc. (the title level is no exception!).
 While in script.txt each parameter was given its own line and position within the file itself, in script.dat this is not the case. Rather, bitfields are used for bool options (enabled/disabled; such as Lightning option) and the rest of the usually multi-byte data uses an opcode data structure.
 
-That is, preceding a certain type of data you usually find a byte. That is the opcode byte - depending on its value, it can be determined what kind and how many arguments follow that need parsing. For example, chunk `0x81` indicates the level description opcode; with that info, the parser knows that 4 arguments follows: the string index etc. The chunk order _does_ matter; the original *tomb4* binary seems to crash if something is not ordered the way it should be. For reference, look up `Gameflow.cpp` [here](https://github.com/ActiveMath/TRLEScriptModern/blob/master/src/Gameflow.cpp).
+That is, preceding a certain type of data you usually find a byte. That is the opcode byte - depending on its value, it can be determined what kind and how many arguments follow that need parsing. For example, chunk `0x81` indicates the level description opcode; with that info, the parser knows that 4 arguments follows: the string index etc. This structure is somewhat akin to the _AnimCommands_ structure of classic Tomb Raider level files. The chunk order _does_ matter; the original *tomb4* binary seems to crash if something is not ordered the way it should be. For reference, look up `Gameflow.cpp` [here](https://github.com/ActiveMath/TRLEScriptModern/blob/master/src/Gameflow.cpp).
 The title screen is special in that it uses the `0x82` opcode the indicate the level-name and audio track information and it, naturally, lacks the string index integer as the title level has no name associated with it.
 ```
 bitu8	LevelBlock [LevelBlockLen];	//  all of the level's data is continuously stored in memory here (total level num)
@@ -105,7 +105,7 @@ where the splitting '.' symbol specifies the null-terminator (0x00) byte.
 ***
 In contrary to TR3/2, TRLE uses a more sophisticated language-handling scheme. Instead of storing the strings in script.dat for every different language, TRLE splits the string definition (lang.dat) and script definition (script.dat) data into the 2 mentioned files. This allows for smaller files, finer grain of selectivity and easy localization.
 
-This means that, within SCRIPT.DAT, strings are always given as string indices, i.e. numbers that correspond to the array positions of the corresponding strings within lang.dat (where 'lang' can be any supported language). See LANG_spec.txt for more info.
+This means that, within SCRIPT.DAT, strings are always given as string indices, i.e. numbers that correspond to the array positions of the corresponding strings within lang.dat (where 'lang' can be any supported language). See the language script file specification for more information.
 
 ***
 ## Opcodes
@@ -133,10 +133,10 @@ Here is a list of all available TRLE opcodes, their meaning and their correspond
 * 0x90  AnimatingMIP    bitu8: 4 least significant bits represent animatingObjectIndex - 1; 4 most significant bits represent the distance
 * 0x8d  LensFlare       bitu16 yClicks, bit16 zClicks, bitu16 xClicks, bitu8 red, bitu8 green, bitu8 blue
 * 0x93  KEY_ITEM1       bitu16 stringIndex, bitu16 height, bitu16 size, bitu16 yAngle, bitu16 zAngle, bitu16 xAngle, bitu16 unknown
-* 0x94  KEY_ITEM2   -=-
-* 0x95	KEY_ITEM3   -=-
-* 0x96	KEY_ITEM4   -=-
-* 0x97	KEY_ITEM5   -=-
+* 0x94  KEY_ITEM2   -=-   
+* 0x95	KEY_ITEM3   -=-   
+* 0x96	KEY_ITEM4   -=-  
+* 0x97	KEY_ITEM5   -=-   
 * 0x98	KEY_ITEM6   -=-
 * 0x99	KEY_ITEM7   -=-
 * 0x9a	KEY_ITEM8   -=-
@@ -162,26 +162,26 @@ Here is a list of all available TRLE opcodes, their meaning and their correspond
 * 0xad	PICKUP_ITEM3  -=-
 * 0xae	PICKUP_ITEM4  -=-
 
-* 0xaf    EXAMINE1 -=-
-* 0xb0    EXAMINE1 -=-
-* 0xb1    EXAMINE1 -=-
+* 0xaf  EXAMINE1 -=-
+* 0xb0  EXAMINE2 -=-
+* 0xb1  EXAMINE3 -=-
   
 * 0xb2 KEY_ITEM1_COMBO1 -=-
-* 0xb3 KEY_ITEM1_COMBO1 -=-
-* 0xb4 KEY_ITEM1_COMBO1 -=-
-* 0xb5 KEY_ITEM1_COMBO1 -=-
-* 0xb6 KEY_ITEM1_COMBO1 -=-
-* 0xb7 KEY_ITEM1_COMBO1 -=-
-* 0xb8 KEY_ITEM1_COMBO1 -=-
-* 0xb9 KEY_ITEM1_COMBO1 -=-
-* 0xba KEY_ITEM1_COMBO1 -=-
-* 0xbb KEY_ITEM1_COMBO1 -=-
-* 0xbc KEY_ITEM1_COMBO1 -=-
-* 0xbd KEY_ITEM1_COMBO1 -=-
-* 0xbe KEY_ITEM1_COMBO1 -=-
-* 0xbf KEY_ITEM1_COMBO1 -=-
-* 0xc0 KEY_ITEM1_COMBO1 -=-
-* 0xc1 KEY_ITEM1_COMBO1 -=-
+* 0xb3 KEY_ITEM1_COMBO2 -=-
+* 0xb4 KEY_ITEM2_COMBO1 -=-
+* 0xb5 KEY_ITEM2_COMBO2 -=-
+* 0xb6 KEY_ITEM3_COMBO1 -=-
+* 0xb7 KEY_ITEM3_COMBO2 -=-
+* 0xb8 KEY_ITEM4_COMBO1 -=-
+* 0xb9 KEY_ITEM4_COMBO2 -=-
+* 0xba KEY_ITEM5_COMBO1 -=-
+* 0xbb KEY_ITEM5_COMBO2 -=-
+* 0xbc KEY_ITEM6_COMBO1 -=-
+* 0xbd KEY_ITEM6_COMBO2 -=-
+* 0xbe KEY_ITEM7_COMBO1 -=-
+* 0xbf KEY_ITEM7_COMBO2 -=-
+* 0xc0 KEY_ITEM8_COMBO1 -=-
+* 0xc1 KEY_ITEM8_COMBO2 -=-
 
 * 0xc2	PUZZLE_ITEM1_COMBO1 -=-
 * 0xc3	PUZZLE_ITEM1_COMBO2  -=-
@@ -226,6 +226,6 @@ The Bitfield16 levelOptions/titleOptions is laid out as follows (per-bit descrip
 11. ResetHUB used  
 12. ColAddHorizon (has to be paired with 10)  
 13. Timer  
-14. Mirror used
-15. RemoveAmulet
+14. Mirror used   
+15. RemoveAmulet   
 16. NoLevel
