@@ -207,3 +207,21 @@ Here is a list of all available TRLE opcodes, their meaning and their correspond
 * 0xd9  PICKUP_ITEM4_COMBO2 -=-
 
 * 0x83  level-data-end  *no arguments* - this opcode appears at the end of every level (incl. title) block
+
+The Bitfield16 levelOptions/titleOptions is laid out as follows (per-bit description):
+1. YoungLara
+2. Weather
+3. Horizon
+4. Horizon (has to be paired with 3)
+5. Layer2 used (?)
+6. Starfield
+7. Lightning
+8. Train
+9. Pulse
+10. ColAddHorizon
+11. ResetHUB used
+12. ColAddHorizon (has to be paired with 10)
+13. Timer
+14. Mirror used
+15. RemoveAmulet
+16. NoLevel
