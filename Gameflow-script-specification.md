@@ -94,7 +94,9 @@ File=	5,US.TXT
 
 that would mean that the game will first look for ENGLISH.DAT for loading. If that's not present, it will look for FRENCH.DAT; if not, it'll look for GERMAN.DAT etc. If none of the files are present, the game will crash. In SCRIPT.DAT, these numbers reflect on the order of file name strings: in the above situation, the string at the end of SCRIPT.DAT would look like this (highest->lowest priority):
 
-```ENGLISH.DAT.FRENCH.DAT.GERMAN.DAT.ITALIAN.DAT.SPANISH.DAT.US.DAT.```
+```
+ENGLISH.DAT.FRENCH.DAT.GERMAN.DAT.ITALIAN.DAT.SPANISH.DAT.US.DAT.
+```
 
 where the splitting '.' symbol specifies the null-terminator (0x00) byte.
 
@@ -111,6 +113,7 @@ This means that, within SCRIPT.DAT, strings are always given as string indices, 
 
 Here is a list of all available TRLE opcodes, their meaning and their corresponding arguments (order of arguments matters!):
 
+```
 * 0x81  Level           bitu8 stringIndex, Bitfield16 levelOptions, bitu8 pathIndex, bitu8 audio
 * 0x82  [Title] Level   bitu8 pathIndex, Bitfield16 titleOptions, bitu8 audio
 * 0x8c  Legend          bitu8 stringIndex
@@ -207,21 +210,22 @@ Here is a list of all available TRLE opcodes, their meaning and their correspond
 * 0xd9  PICKUP_ITEM4_COMBO2 -=-
 
 * 0x83  level-data-end  *no arguments* - this opcode appears at the end of every level (incl. title) block
+```
 
-The Bitfield16 levelOptions/titleOptions is laid out as follows (per-bit description):
-1. YoungLara
-2. Weather
-3. Horizon
-4. Horizon (has to be paired with 3)
-5. Layer2 used (?)
-6. Starfield
-7. Lightning
-8. Train
-9. Pulse
-10. ColAddHorizon
-11. ResetHUB used
-12. ColAddHorizon (has to be paired with 10)
-13. Timer
+The Bitfield16 levelOptions/titleOptions is laid out as follows (per-bit description):  
+1. YoungLara  
+2. Weather  
+3. Horizon  
+4. Horizon (has to be paired with 3)  
+5. Layer2 used (?)  
+6. Starfield  
+7. Lightning  
+8. Train  
+9. Pulse  
+10. ColAddHorizon  
+11. ResetHUB used  
+12. ColAddHorizon (has to be paired with 10)  
+13. Timer  
 14. Mirror used
 15. RemoveAmulet
 16. NoLevel
