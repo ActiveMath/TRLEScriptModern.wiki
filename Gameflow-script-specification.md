@@ -4,13 +4,17 @@
 ***
 ## Options Header
 ***
-`Bitfield8 options (per-bit option description) 1:FlyCheat; 2:LoadSave; 3:Title; 4:PlayAnyLevel; 8:DemoDisc  `
-`bit8	 Unused;  `
-`bit8	 Unused;  `
-`bit8 	 Unused;  `
+```
+Bitfield8 options (per-bit option description) 1:FlyCheat; 2:LoadSave; 3:Title; 4:PlayAnyLevel; 8:DemoDisc
+bit8	 Unused;
+bit8	 Unused;
+bit8 	 Unused;
+```
   
-`bitu32   InputTimeout;  `
-`bitu8    Security;	//	this is completely useless  `
+```
+bitu32   InputTimeout;
+bitu8    Security;	//	this is completely useless
+```
 
 ***
 ## Extension & Level Header
@@ -18,30 +22,35 @@
 
 All the mentioned strings are null-terminated.  
 
-`bitu8    NumTotalLevels;	//	including the title level  `
-`bitu16   NumUniqueLevelPaths;	//  `
+```
+bitu8    NumTotalLevels;	//	including the title level
+bitu16   NumUniqueLevelPaths;	//
+```
 
-`bitu16	 LevelpathStringLen;	//	sum of lengths of all level-path strings, including 0x00s  `
-`bitu16	 LevelBlockLen;		//	sum of lengths of each level-script data length  `
+```
+bitu16	 LevelpathStringLen;	//	sum of lengths of all level-path strings, including 0x00s
+bitu16	 LevelBlockLen;		//	sum of lengths of each level-script data length
   
-`bitu8	 PSXLevelString [5];	//	typically ".PSX"  `
-`bitu8	 PSXFMVString   [5];	//	typically ".FMV"  `
-`bitu8	 PSXCutString	[5];	//	typically ".CUT"  `
-`bitu8	 Unused [5];		//	possibly for some additional extension type?  `
+bitu8	 PSXLevelString [5];	//	typically ".PSX"
+bitu8	 PSXFMVString   [5];	//	typically ".FMV"
+bitu8	 PSXCutString	[5];	//	typically ".CUT"
+bitu8	 Unused [5];		//	possibly for some additional extension type?
   
-`bitu8	 PCLevelString	[5];	//	typically ".TR4"  `
-`bitu8	 PCFMVString	[5];	//	typically ".BIK"  `
-`bitu8	 PCCutString	[5];	//	typically ".TR4"  `
-`bitu8	 Unused	[5];  `
+bitu8	 PCLevelString	[5];	//	typically ".TR4"
+bitu8	 PCFMVString	[5];	//	typically ".BIK"
+bitu8	 PCCutString	[5];	//	typically ".TR4"
+bitu8	 Unused	[5];
+```
   
 ***
 ## Level Listing
 ***
-
-`bitu16	OffsetsToLevelpathString [NumTotalLevels];  `
-`bitu8	LevelpathStringBlock [LevelpathStringLen];  `
+```
+bitu16	OffsetsToLevelpathString [NumTotalLevels];
+bitu8	LevelpathStringBlock [LevelpathStringLen];
   
-`bitu16	OffsetsToLevelData [NumTotalLevels];  `
+bitu16	OffsetsToLevelData [NumTotalLevels];
+```
   
 Note that the offsets in the offset table themselves _are not_ relative to the file address 0. The level-path offsets are relative to the first path string's starting byte address (56 + NumTotalLevels\*2), while the level-data offsets are relative to the first level data's starting byte address (56 + NumTotalLevels\*2 + LevelpathStringLen + NumTotalLevels\*2).
 
@@ -57,8 +66,9 @@ While in script.txt each parameter was given its own line and position within th
 
 That is, preceding a certain type of data you usually find a byte. That is the opcode byte - depending on its value, it can be determined what kind and how many arguments follow that need parsing. For example, chunk `0x81` indicates the level-name; with that info, the parser knows that only a 1-byte argument follows: the string index. The chunk order does  matter; the original *tomb4* binary seems to crash if something is not ordered the way it should be. For reference, look up `Gameflow.cpp` in the source directory.
 The title screen is special in that it uses the `0x82` opcode the indicate the level-name and audio track information and it, naturally, lacks the string index integer as the title level has no name associated with it.
-
-`bitu8	LevelBlock [LevelBlockLen];	//  all of the level's data is continuously stored in memory here (total level num)`
+```
+bitu8	LevelBlock [LevelBlockLen];	//  all of the level's data is continuously stored in memory here (total level num)
+```
 
 To get to a certain level's data block, follow that particular level's offset from inside the offset table you loaded (described above).
 The data blocks themselves are ordered the very same way you ordered your levels in script.txt.
@@ -73,16 +83,18 @@ After the level block follows a simple array of ASCII strings which define all t
 From these files, the game will choose the first one that is available and use that as the string resource. See below for details on string selection.
 The number of supported language files depends on what was defined in script.txt, in the [Language] section. Also, the priority of loading is specified there (the first number before the comma). For example, if you defined:
 
-`File=	0,ENGLISH.TXT`
-`File=	1,FRENCH.TXT`
-`File=	2,GERMAN.TXT`
-`File=	3,ITALIAN.TXT`
-`File=	4,SPANISH.TXT`
-`File=	5,US.TXT`
+```
+File=	0,ENGLISH.TXT
+File=	1,FRENCH.TXT
+File=	2,GERMAN.TXT
+File=	3,ITALIAN.TXT
+File=	4,SPANISH.TXT
+File=	5,US.TXT
+```
 
 that would mean that the game will first look for ENGLISH.DAT for loading. If that's not present, it will look for FRENCH.DAT; if not, it'll look for GERMAN.DAT etc. If none of the files are present, the game will crash. In SCRIPT.DAT, these numbers reflect on the order of file name strings: in the above situation, the string at the end of SCRIPT.DAT would look like this (highest->lowest priority):
 
-ENGLISH.DAT.FRENCH.DAT.GERMAN.DAT.ITALIAN.DAT.SPANISH.DAT.US.DAT.
+```ENGLISH.DAT.FRENCH.DAT.GERMAN.DAT.ITALIAN.DAT.SPANISH.DAT.US.DAT.```
 
 where the splitting '.' symbol specifies the null-terminator (0x00) byte.
 
