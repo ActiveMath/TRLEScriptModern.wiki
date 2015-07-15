@@ -114,105 +114,106 @@ This means that, within SCRIPT.DAT, strings are always given as string indices, 
 Here is a list of all available TRLE opcodes, their meaning and their corresponding arguments (order of arguments matters!):
 
 ```
-* 0x81  Level           bitu8 stringIndex, Bitfield16 levelOptions, bitu8 pathIndex, bitu8 audio
-* 0x82  [Title] Level   bitu8 pathIndex, Bitfield16 titleOptions, bitu8 audio
-* 0x8c  Legend          bitu8 stringIndex
-* 0x91  LoadCamera      bit32 srcX, bit32 srcY, bit32 srcZ, bit32 targX, bit32 targY, bit32 targZ, bitu8 room
-* 0x89  Layer1          bitu8 red, bitu8 green, bitu8 blue, bit8 speed
-* 0x8a  Layer2          bitu8 red, bitu8 green, bitu8 blue, bit8 speed
-* 0x8e  Mirror          bitu8 room, bit32 xAxis
-* 0x8f  Fog             bitu8 red, bitu8 green, bitu8 blue
-* 0x84  Cut             bitu8 cutIndex
-* 0x8b  UVrotate        bit8 speed
-* 0x85  ResidentCut1    bitu8 cutIndex
-* 0x86  ResidentCut2    bitu8 cutIndex
-* 0x87  ResidentCut3    bitu8 cutIndex
-* 0x88  ResidentCut4    bitu8 cutIndex
-* 0x80  FMV             bitu8: 4 least significant bits represent the FMV index; 4 most significant bits (y) represent the FMV trigger bitfield as in y=1<->bit 8 set
-* 0x92  ResetHUB        bitu8 levelIndex
-* 0x90  AnimatingMIP    bitu8: 4 least significant bits represent animatingObjectIndex - 1; 4 most significant bits represent the distance
-* 0x8d  LensFlare       bitu16 yClicks, bit16 zClicks, bitu16 xClicks, bitu8 red, bitu8 green, bitu8 blue
-* 0x93  KEY_ITEM1       bitu16 stringIndex, bitu16 height, bitu16 size, bitu16 yAngle, bitu16 zAngle, bitu16 xAngle, bitu16 unknown
-* 0x94  KEY_ITEM2   -=-   
-* 0x95	KEY_ITEM3   -=-   
-* 0x96	KEY_ITEM4   -=-  
-* 0x97	KEY_ITEM5   -=-   
-* 0x98	KEY_ITEM6   -=-
-* 0x99	KEY_ITEM7   -=-
-* 0x9a	KEY_ITEM8   -=-
-* 0x9b	KEY_ITEM9   -=-
-* 0x9c	KEY_ITEM10  -=-
-* 0x9d	KEY_ITEM11  -=-
-* 0x9e	KEY_ITEM12  -=-
-* 0x9f	PUZZLE_ITEM1  -=-
-* 0xa0	PUZZLE_ITEM2  -=-
-* 0xa1	PUZZLE_ITEM3  -=-
-* 0xa2	PUZZLE_ITEM4  -=-
-* 0xa3	PUZZLE_ITEM5  -=-
-* 0xa4	PUZZLE_ITEM6  -=-
-* 0xa5	PUZZLE_ITEM7  -=-
-* 0xa6	PUZZLE_ITEM8  -=-
-* 0xa7	PUZZLE_ITEM9  -=-
-* 0xa8	PUZZLE_ITEM10  -=-
-* 0xa9	PUZZLE_ITEM11  -=-
-* 0xaa	PUZZLE_ITEM12  -=-
+0x81  Level           bitu8 stringIndex, Bitfield16 levelOptions, bitu8 pathIndex, bitu8 audio
+0x82  [Title] Level   bitu8 pathIndex, Bitfield16 titleOptions, bitu8 audio
+0x8c  Legend          bitu8 stringIndex
+0x91  LoadCamera      bit32 srcX, bit32 srcY, bit32 srcZ, bit32 targX, bit32 targY, bit32 targZ, bitu8 room
+0x89  Layer1          bitu8 red, bitu8 green, bitu8 blue, bit8 speed
+0x8a  Layer2          bitu8 red, bitu8 green, bitu8 blue, bit8 speed
+0x8e  Mirror          bitu8 room, bit32 xAxis
+0x8f  Fog             bitu8 red, bitu8 green, bitu8 blue
+0x84  Cut             bitu8 cutIndex
+0x8b  UVrotate        bit8 speed
+0x85  ResidentCut1    bitu8 cutIndex
+0x86  ResidentCut2    bitu8 cutIndex
+0x87  ResidentCut3    bitu8 cutIndex
+0x88  ResidentCut4    bitu8 cutIndex
+0x80  FMV             bitu8: 4 least significant bits represent the FMV index; 4 most significant bits (y) represent the FMV trigger bitfield as in y=1<->bit 8 set
+0x92  ResetHUB        bitu8 levelIndex
+0x90  AnimatingMIP    bitu8: 4 least significant bits represent animatingObjectIndex - 1; 4 most significant bits represent the distance
+0x8d  LensFlare       bitu16 yClicks, bit16 zClicks, bitu16 xClicks, bitu8 red, bitu8 green, bitu8 blue
+0x93  KEY_ITEM1       bitu16 stringIndex, bitu16 height, bitu16 size, bitu16 yAngle, bitu16 zAngle, bitu16 xAngle, bitu16 unknown
+0x94  KEY_ITEM2   -=-   
+0x95	KEY_ITEM3   -=-   
+0x96	KEY_ITEM4   -=-  
+0x97	KEY_ITEM5   -=-   
+0x98	KEY_ITEM6   -=-
+0x99	KEY_ITEM7   -=-
+0x9a	KEY_ITEM8   -=-
+0x9b	KEY_ITEM9   -=-
+0x9c	KEY_ITEM10  -=-
+0x9d	KEY_ITEM11  -=-
+0x9e	KEY_ITEM12  -=-
+0x9f	PUZZLE_ITEM1  -=-
+0xa0	PUZZLE_ITEM2  -=-
+0xa1	PUZZLE_ITEM3  -=-
+0xa2	PUZZLE_ITEM4  -=-
+0xa3	PUZZLE_ITEM5  -=-
+0xa4	PUZZLE_ITEM6  -=-
+0xa5	PUZZLE_ITEM7  -=-
+0xa6	PUZZLE_ITEM8  -=-
+0xa7	PUZZLE_ITEM9  -=-
+0xa8	PUZZLE_ITEM10  -=-
+0xa9	PUZZLE_ITEM11  -=-
+0xaa	PUZZLE_ITEM12  -=-
   
-* 0xab	PICKUP_ITEM1  -=-
-* 0xac	PICKUP_ITEM2  -=-
-* 0xad	PICKUP_ITEM3  -=-
-* 0xae	PICKUP_ITEM4  -=-
+0xab	PICKUP_ITEM1  -=-
+0xac	PICKUP_ITEM2  -=-
+0xad	PICKUP_ITEM3  -=-
+0xae	PICKUP_ITEM4  -=-
 
-* 0xaf  EXAMINE1 -=-
-* 0xb0  EXAMINE2 -=-
-* 0xb1  EXAMINE3 -=-
+0xaf  EXAMINE1 -=-
+0xb0  EXAMINE2 -=-
+0xb1  EXAMINE3 -=-
   
-* 0xb2 KEY_ITEM1_COMBO1 -=-
-* 0xb3 KEY_ITEM1_COMBO2 -=-
-* 0xb4 KEY_ITEM2_COMBO1 -=-
-* 0xb5 KEY_ITEM2_COMBO2 -=-
-* 0xb6 KEY_ITEM3_COMBO1 -=-
-* 0xb7 KEY_ITEM3_COMBO2 -=-
-* 0xb8 KEY_ITEM4_COMBO1 -=-
-* 0xb9 KEY_ITEM4_COMBO2 -=-
-* 0xba KEY_ITEM5_COMBO1 -=-
-* 0xbb KEY_ITEM5_COMBO2 -=-
-* 0xbc KEY_ITEM6_COMBO1 -=-
-* 0xbd KEY_ITEM6_COMBO2 -=-
-* 0xbe KEY_ITEM7_COMBO1 -=-
-* 0xbf KEY_ITEM7_COMBO2 -=-
-* 0xc0 KEY_ITEM8_COMBO1 -=-
-* 0xc1 KEY_ITEM8_COMBO2 -=-
+0xb2 KEY_ITEM1_COMBO1 -=-
+0xb3 KEY_ITEM1_COMBO2 -=-
+0xb4 KEY_ITEM2_COMBO1 -=-
+0xb5 KEY_ITEM2_COMBO2 -=-
+0xb6 KEY_ITEM3_COMBO1 -=-
+0xb7 KEY_ITEM3_COMBO2 -=-
+0xb8 KEY_ITEM4_COMBO1 -=-
+0xb9 KEY_ITEM4_COMBO2 -=-
+0xba KEY_ITEM5_COMBO1 -=-
+0xbb KEY_ITEM5_COMBO2 -=-
+0xbc KEY_ITEM6_COMBO1 -=-
+0xbd KEY_ITEM6_COMBO2 -=-
+0xbe KEY_ITEM7_COMBO1 -=-
+0xbf KEY_ITEM7_COMBO2 -=-
+0xc0 KEY_ITEM8_COMBO1 -=-
+0xc1 KEY_ITEM8_COMBO2 -=-
 
-* 0xc2	PUZZLE_ITEM1_COMBO1 -=-
-* 0xc3	PUZZLE_ITEM1_COMBO2  -=-
-* 0xc4	PUZZLE_ITEM2_COMBO1  -=-
-* 0xc5	PUZZLE_ITEM2_COMBO2  -=-
-* 0xc6	PUZZLE_ITEM3_COMBO1  -=-
-* 0xc7	PUZZLE_ITEM3_COMBO2  -=-
-* 0xc8	PUZZLE_ITEM4_COMBO1  -=-
-* 0xc9	PUZZLE_ITEM4_COMBO2  -=-
-* 0xca	PUZZLE_ITEM5_COMBO1  -=-
-* 0xcb	PUZZLE_ITEM5_COMBO2  -=-
-* 0xcc	PUZZLE_ITEM6_COMBO1  -=-
-* 0xcd	PUZZLE_ITEM6_COMBO2 -=-
-* 0xce	PUZZLE_ITEM7_COMBO1 -=-
-* 0xcf	PUZZLE_ITEM7_COMBO2 -=-
-* 0xd0	PUZZLE_ITEM8_COMBO1 -=-
-* 0xd1	PUZZLE_ITEM8_COMBO2 -=-
+0xc2	PUZZLE_ITEM1_COMBO1 -=-
+0xc3	PUZZLE_ITEM1_COMBO2  -=-
+0xc4	PUZZLE_ITEM2_COMBO1  -=-
+0xc5	PUZZLE_ITEM2_COMBO2  -=-
+0xc6	PUZZLE_ITEM3_COMBO1  -=-
+0xc7	PUZZLE_ITEM3_COMBO2  -=-
+0xc8	PUZZLE_ITEM4_COMBO1  -=-
+0xc9	PUZZLE_ITEM4_COMBO2  -=-
+0xca	PUZZLE_ITEM5_COMBO1  -=-
+0xcb	PUZZLE_ITEM5_COMBO2  -=-
+0xcc	PUZZLE_ITEM6_COMBO1  -=-
+0xcd	PUZZLE_ITEM6_COMBO2 -=-
+0xce	PUZZLE_ITEM7_COMBO1 -=-
+0xcf	PUZZLE_ITEM7_COMBO2 -=-
+0xd0	PUZZLE_ITEM8_COMBO1 -=-
+0xd1	PUZZLE_ITEM8_COMBO2 -=-
 
-* 0xd2  PICKUP_ITEM1_COMBO1 -=-
-* 0xd3  PICKUP_ITEM1_COMBO2 -=-
-* 0xd4  PICKUP_ITEM2_COMBO1 -=-
-* 0xd5  PICKUP_ITEM2_COMBO2 -=-
-* 0xd6  PICKUP_ITEM3_COMBO1 -=-
-* 0xd7  PICKUP_ITEM3_COMBO2 -=-
-* 0xd8  PICKUP_ITEM4_COMBO1 -=-
-* 0xd9  PICKUP_ITEM4_COMBO2 -=-
+0xd2  PICKUP_ITEM1_COMBO1 -=-
+0xd3  PICKUP_ITEM1_COMBO2 -=-
+0xd4  PICKUP_ITEM2_COMBO1 -=-
+0xd5  PICKUP_ITEM2_COMBO2 -=-
+0xd6  PICKUP_ITEM3_COMBO1 -=-
+0xd7  PICKUP_ITEM3_COMBO2 -=-
+0xd8  PICKUP_ITEM4_COMBO1 -=-
+0xd9  PICKUP_ITEM4_COMBO2 -=-
 
 * 0x83  level-data-end  *no arguments* - this opcode appears at the end of every level (incl. title) block
 ```
 
 The Bitfield16 levelOptions/titleOptions is laid out as follows (per-bit description):  
+
 1. YoungLara  
 2. Weather  
 3. Horizon  
@@ -225,7 +226,7 @@ The Bitfield16 levelOptions/titleOptions is laid out as follows (per-bit descrip
 10. ColAddHorizon  
 11. ResetHUB used  
 12. ColAddHorizon (has to be paired with 10)  
-13. Timer  
+13. Timer
 14. Mirror used   
 15. RemoveAmulet   
 16. NoLevel
